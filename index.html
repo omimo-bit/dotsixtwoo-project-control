@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#F3F2ED" />
+  <meta name="theme-color" content="#F6D052" />
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.googleapis.com; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -25,14 +25,14 @@
   <div id="app">
     <section id="loginView" class="center-page">
       <div class="auth-shell">
-        <div class="auth-brand">
+        <div class="auth-brand bento-card bento-dark">
           <strong class="wordmark">DOTSIXTWOO</strong>
           <div class="auth-brand-copy">
             <h1>Project Control Center</h1>
             <p>Workspace untuk project, meeting, dan operasional tim.</p>
           </div>
         </div>
-        <div class="auth-card">
+        <div class="auth-card bento-card">
           <div class="auth-title">
             <h2>Masuk ke workspace</h2>
             <p class="muted">Gunakan akun yang sudah terdaftar.</p>
@@ -48,9 +48,9 @@
     </section>
 
     <section id="kioskView" class="center-page hidden">
-      <main class="kiosk-panel">
+      <main class="kiosk-panel bento-card">
         <div class="section-head"><strong class="wordmark">DOTSIXTWOO</strong><button type="button" id="kioskLogoutBtn" class="btn small">Keluar</button></div>
-        <h1>Lobby Attendance</h1>
+        <div class="kiosk-title bento-dark"><h1>Lobby Attendance</h1></div>
         <form id="kioskScanForm" autocomplete="off">
           <fieldset class="kiosk-modes">
             <legend>Pilih aksi</legend>
@@ -65,134 +65,129 @@
     </section>
 
     <section id="mainView" class="hidden app-shell">
-      <aside class="sidebar app-nav" aria-label="Navigasi utama">
-        <div class="sidebar-brand">
-          <strong class="wordmark">DOTSIXTWOO</strong>
-          <span class="item-meta">Project Control Center</span>
-        </div>
-        <nav class="sidebar-nav">
-          <button data-go="home" class="active"><span class="nav-label">Overview</span></button>
-          <button data-go="projects"><span class="nav-label">Projects</span></button>
-          <button data-go="tasks"><span class="nav-label">Tasks</span></button>
-          <button data-go="meetings"><span class="nav-label">Meetings</span></button>
-          <button data-go="schedule"><span class="nav-label">Schedule</span></button>
-          <button data-go="budget"><span class="nav-label">Budget</span></button>
-          <button data-go="workload" id="sidebarWorkload"><span class="nav-label">Workload</span></button>
-          <button data-go="notifications"><span class="nav-label">Notifications</span></button>
-          <button data-go="activity"><span class="nav-label">Activity</span></button>
-          <button data-go="directory" class="ops-nav-entry"><span class="nav-label">Directory</span></button>
-          <button data-go="attendance" class="ops-nav-entry"><span class="nav-label">Attendance</span></button>
-          <button data-go="more"><span class="nav-label">More</span></button>
-        </nav>
-        <div class="sidebar-user">
-          
-          <div class="sidebar-user-copy"><strong id="sidebarUserName">User</strong><span id="sidebarUserRole">Role</span></div>
-        </div>
-      </aside>
-
       <div class="workspace">
         <header class="topbar">
-          <div class="mobile-brand">
-            <strong class="wordmark">DOTSIXTWOO</strong><span id="userRole" class="hidden"></span>
+          <div class="workspace-header">
+            <div class="app-identity">
+              <div class="brand-mark" aria-hidden="true">D2</div>
+              <div><strong class="wordmark">DOTSIXTWOO</strong><span class="identity-caption">Project Control Center</span></div>
+              <span id="userRole" class="hidden"></span>
+            </div>
+            <div class="page-context">
+              <span id="todayLabel" class="eyebrow">TODAY</span>
+              <strong id="currentPageTitle">Overview</strong>
+            </div>
+            <div class="top-actions">
+              <div class="sidebar-user-copy"><strong id="sidebarUserName">User</strong><span id="sidebarUserRole">Role</span></div>
+              <button id="refreshBtn" class="btn ghost compact-btn" type="button">Refresh</button>
+              <button id="notifBtn" class="btn ghost compact-btn" type="button"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>Notifikasi</span><span id="notifCount" class="count">0</span></button>
+              <button id="logoutBtn" class="btn ghost compact-btn" type="button">Keluar</button>
+            </div>
           </div>
-          <div class="page-context">
-            <span id="todayLabel" class="eyebrow">TODAY</span>
-            <strong id="currentPageTitle">Overview</strong>
-          </div>
-          <div class="top-actions">
-            <button id="refreshBtn" class="btn ghost compact-btn" type="button">Refresh</button>
-            <button id="notifBtn" class="btn ghost compact-btn" type="button">Notifikasi <span id="notifCount" class="count">0</span></button>
-            <button id="logoutBtn" class="btn ghost compact-btn" type="button">Keluar</button>
-          </div>
+          <nav class="sidebar-nav floating-nav app-nav" aria-label="Navigasi utama">
+            <button data-go="home" class="active"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span class="nav-label">Overview</span></button>
+            <button data-go="projects"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9l-.81-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span class="nav-label">Projects</span></button>
+            <button data-go="tasks"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 11 3 3 5-5"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span class="nav-label">Tasks</span></button>
+            <button data-go="meetings"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="nav-label">Meetings</span></button>
+            <button data-go="schedule"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="nav-label">Schedule</span></button>
+            <button data-go="budget"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><span class="nav-label">Budget</span></button>
+            <button data-go="workload" id="sidebarWorkload"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-3m5 3V8m5 8v-6"/></svg><span class="nav-label">Workload</span></button>
+            <button data-go="notifications"><span class="nav-label">Notifications</span></button>
+            <button data-go="activity"><span class="nav-label">Activity</span></button>
+            <button data-go="directory" class="ops-nav-entry"><span class="nav-label">Directory</span></button>
+            <button data-go="attendance" class="ops-nav-entry"><span class="nav-label">Attendance</span></button>
+            <button data-go="more"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span class="nav-label">More</span></button>
+          </nav>
         </header>
 
         <main id="workspaceContent" class="content" tabindex="-1">
           <div id="workspaceStatus" class="app-status hidden" role="status"><span id="workspaceStatusText"></span><button id="retryWorkspace" type="button" class="btn small hidden">Coba Lagi</button></div>
           <section data-page="home" class="page active">
-            <div class="home-intro">
-              <div>
-                <span class="eyebrow" id="homeRoleLabel">WORKSPACE</span>
-                <h1 id="welcomeText">Halo</h1>
-                <p id="homeSubtitle" class="muted">Yang perlu kamu ketahui dan lakukan hari ini.</p>
-              </div>
-              <div class="quick-actions" id="homeQuickActions">
-                <div class="mobile-quick">
-                  <button class="btn primary" id="mobileFab" type="button" aria-expanded="false" aria-controls="fabMenu">Quick Actions</button>
-                  <div class="fab-menu hidden" id="fabMenu">
-                    <button type="button" data-quick="task" class="manage-only">Tambah Task</button>
-                    <button type="button" data-quick="meeting" class="manage-only">Jadwalkan Meeting</button>
-                    <button type="button" data-quick="daily">Daily Update</button>
-                    <button type="button" data-quick="project" class="manage-only">Tambah Project</button>
-                  </div>
+            <div class="overview-lead">
+              <div class="home-intro bento-card">
+                <div>
+                  <span class="eyebrow" id="homeRoleLabel">WORKSPACE</span>
+                  <h1 id="welcomeText">Halo</h1>
+                  <p id="homeSubtitle" class="muted">Yang perlu kamu ketahui dan lakukan hari ini.</p>
                 </div>
-                <button class="btn primary manage-only" data-quick="task">Tambah Task</button>
-                <button class="btn manage-only" data-quick="meeting">Jadwalkan Meeting</button>
-                <button class="btn" data-quick="daily">Daily Update</button>
+                <div class="quick-actions" id="homeQuickActions">
+                  <div class="mobile-quick">
+                    <button class="btn primary" id="mobileFab" type="button" aria-expanded="false" aria-controls="fabMenu">Quick Actions</button>
+                    <div class="fab-menu hidden" id="fabMenu">
+                      <button type="button" data-quick="task" class="manage-only">Tambah Task</button>
+                      <button type="button" data-quick="meeting" class="manage-only">Jadwalkan Meeting</button>
+                      <button type="button" data-quick="daily">Daily Update</button>
+                      <button type="button" data-quick="project" class="manage-only">Tambah Project</button>
+                    </div>
+                  </div>
+                  <button class="btn primary manage-only" data-quick="task">Tambah Task</button>
+                  <button class="btn manage-only" data-quick="meeting">Jadwalkan Meeting</button>
+                  <button class="btn" data-quick="daily">Daily Update</button>
+                </div>
               </div>
+              <div id="metrics" class="metric-strip"></div>
             </div>
 
-            <div id="metrics" class="metric-strip"></div>
-
             <div class="dashboard-grid">
-              <section class="dashboard-panel attention-panel" id="homeAttentionPanel">
-                <div class="panel-head"><div><h2>Action Required</h2></div><span id="attentionCount" class="counter-badge">0</span></div>
+              <section class="dashboard-panel bento-card bento-dark attention-panel" id="homeAttentionPanel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.73 18 13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4m0 4h.01"/></svg></span><h2>Action Required</h2></div><span id="attentionCount" class="counter-badge">0</span></div>
                 <div id="homeAttention" class="attention-list"></div>
               </section>
 
-              <section class="dashboard-panel schedule-panel">
-                <div class="panel-head"><div><h2>Schedule</h2></div><button class="text-action" data-go="meetings">All meetings</button></div>
-                <div id="todayMeetings" class="timeline-list"></div>
-              </section>
-
-              <section class="dashboard-panel tasks-panel">
-                <div class="panel-head"><div><h2 id="homeTaskHeading">My Tasks</h2></div><button class="text-action" data-go="tasks">View tasks</button></div>
-                <div id="homeTasks" class="compact-list"></div>
-              </section>
-
-              <section class="dashboard-panel projects-panel" id="homeProjectsPanel">
-                <div class="panel-head"><div><h2>Project Pulse</h2></div><button class="text-action" data-go="projects">View projects</button></div>
+              <section class="dashboard-panel bento-card projects-panel" id="homeProjectsPanel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h2>Project Pulse</h2></div><button class="text-action" data-go="projects">View projects</button></div>
                 <div id="homeProjects" class="compact-list"></div>
               </section>
 
-              <section class="dashboard-panel budget-panel" id="homeBudgetPanel">
-                <div class="panel-head"><div><h2>Budget Snapshot</h2></div><button class="text-action" data-go="budget">View budget</button></div>
+              <section class="dashboard-panel bento-card schedule-panel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h2>Schedule</h2></div><button class="text-action" data-go="meetings">All meetings</button></div>
+                <div id="todayMeetings" class="timeline-list"></div>
+              </section>
+
+              <section class="dashboard-panel bento-card tasks-panel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 11 3 3 5-5"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg></span><h2 id="homeTaskHeading">My Tasks</h2></div><button class="text-action" data-go="tasks">View tasks</button></div>
+                <div id="homeTasks" class="compact-list"></div>
+              </section>
+
+              <section class="dashboard-panel bento-card budget-panel" id="homeBudgetPanel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><h2>Budget Snapshot</h2></div><button class="text-action" data-go="budget">View budget</button></div>
                 <div id="homeBudget" class="budget-snapshot"></div>
               </section>
 
-              <section class="dashboard-panel workload-panel" id="homeWorkloadPanel">
-                <div class="panel-head"><div><h2>Workload</h2></div><button class="text-action" data-go="workload">View workload</button></div>
+              <section class="dashboard-panel bento-card workload-panel" id="homeWorkloadPanel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-3m5 3V8m5 8v-6"/></svg></span><h2>Workload</h2></div><button class="text-action" data-go="workload">View workload</button></div>
                 <div id="homeWorkload" class="workload-compact"></div>
               </section>
             </div>
           </section>
 
           <section data-page="projects" class="page">
-            <div class="page-head"><div><h1>Project Control</h1><p class="muted">Pipeline, progress, PM, deadline, dan status project.</p></div><button id="newProjectBtn" class="btn primary">Tambah Project</button></div>
+            <div class="page-head bento-card bento-dark"><div><h1>Project Control</h1><p class="muted">Pipeline, progress, PM, deadline, dan status project.</p></div><button id="newProjectBtn" class="btn primary">Tambah Project</button></div>
             <div class="filter-bar"><input id="projectSearch" aria-label="Cari project, client atau brand" type="search" class="search" placeholder="Cari project / client / brand..."><div class="chips" id="projectFilters"></div></div>
             <div class="desktop-table-head project-table-head"><span>Project</span><span>PM</span><span>Status</span><span>Progress</span><span>Next / Timeline</span></div>
             <div id="projectList" class="responsive-list"></div>
           </section>
 
           <section data-page="projectDetail" class="page">
-            <div class="page-head compact-page-head"><button class="btn" data-go="projects">Kembali ke Projects</button><button id="editProjectBtn" class="btn primary">Edit Project</button></div>
+            <div class="page-head compact-page-head bento-card bento-dark"><button class="btn" data-go="projects">Kembali ke Projects</button><button id="editProjectBtn" class="btn primary">Edit Project</button></div>
             <div id="projectDetail"></div>
           </section>
 
           <section data-page="tasks" class="page">
-            <div class="page-head"><div><h1>My Tasks</h1><p class="muted">Fokus pada deadline, next action, dan blocker.</p></div><button id="newTaskBtn" class="btn primary">Tambah Task</button></div>
+            <div class="page-head bento-card bento-dark"><div><h1>My Tasks</h1><p class="muted">Fokus pada deadline, next action, dan blocker.</p></div><button id="newTaskBtn" class="btn primary">Tambah Task</button></div>
             <div class="chips sticky-chips" id="taskFilters"></div>
             <div class="desktop-table-head task-table-head"><span>Task</span><span>PIC</span><span>Deadline</span><span>Status</span><span>Progress</span><span>Action</span></div>
             <div id="taskList" class="responsive-list"></div>
           </section>
 
           <section data-page="meetings" class="page">
-            <div class="page-head"><div><h1>Meeting & MOM</h1><p class="muted">Agenda, peserta, keputusan, dan tindak lanjut.</p></div><button id="newMeetingBtn" class="btn primary">Jadwalkan Meeting</button></div>
+            <div class="page-head bento-card bento-dark"><div><h1>Meeting & MOM</h1><p class="muted">Agenda, peserta, keputusan, dan tindak lanjut.</p></div><button id="newMeetingBtn" class="btn primary">Jadwalkan Meeting</button></div>
             <div class="chips sticky-chips" id="meetingFilters"></div>
             <div id="meetingList" class="meeting-agenda"></div>
           </section>
 
           <section data-page="more" class="page">
-            <div class="page-head"><div><h1>More</h1><p class="muted">Tools tambahan dan pengaturan operasional.</p></div></div>
+            <div class="page-head bento-card bento-dark"><div><h1>More</h1><p class="muted">Tools tambahan dan pengaturan operasional.</p></div></div>
             <div class="more-grid menu-card">
               <button data-go="budget"><strong>Budget</strong><span>Approved, planned, actual</span></button>
               <button data-go="directory"><strong>Directory</strong><span>Client, vendor, dan talent</span></button>
@@ -209,7 +204,7 @@
           </section>
 
           <section data-page="directory" class="page">
-            <div class="page-head">
+            <div class="page-head bento-card bento-dark">
               <div><h1>Directory</h1><p class="muted">Client, vendor, creative partner, dan talent.</p></div>
               <div class="ops-actions directory-manage hidden">
                 <button type="button" class="btn" id="importClientsBtn">Ambil Client dari Project</button>
@@ -231,9 +226,9 @@
           </section>
 
           <section data-page="attendance" class="page">
-            <div class="page-head"><div><h1>Attendance</h1><p class="muted">Scan ID card di lobby atau gunakan selfie dan lokasi.</p></div></div>
+            <div class="page-head bento-card bento-dark"><div><h1>Attendance</h1><p class="muted">Scan ID card di lobby atau gunakan selfie dan lokasi.</p></div></div>
             <div class="ops-layout">
-              <section class="dashboard-panel">
+              <section class="dashboard-panel bento-card">
                 <div class="section-head"><h2>Selfie Attendance</h2><button type="button" id="attendanceRefresh" class="btn small">Refresh</button></div>
                 <p id="attendanceNext" class="muted">Memuat attendance terakhir...</p>
                 <div id="attendanceCameraFrame" class="attendance-camera hidden">
@@ -248,13 +243,13 @@
                 </div>
                 <p id="attendanceStatus" class="ops-status" role="status"></p>
               </section>
-              <section class="dashboard-panel">
+              <section class="dashboard-panel bento-card">
                 <div class="section-head"><h2>Riwayat Saya</h2></div>
                 <div id="myAttendanceRows" class="stack"></div>
               </section>
             </div>
 
-            <section id="attendanceTeamPanel" class="dashboard-panel ops-team-panel hidden">
+            <section id="attendanceTeamPanel" class="dashboard-panel bento-card ops-team-panel hidden">
               <div class="section-head"><h2>Attendance Team</h2><button type="button" id="exportAttendanceBtn" class="btn small" disabled>Unduh CSV</button></div>
               <form id="attendanceReportForm" class="ops-filter">
                 <label>Dari tanggal<input id="attendanceFrom" name="from" type="date" required></label>
@@ -283,14 +278,14 @@
             </section>
           </section>
 
-          <section data-page="budget" class="page"><div class="page-head"><div><h1>Budget</h1><p class="muted">Approved vs planned vs actual secara real-time.</p></div><button id="newBudgetBtn" class="btn primary">Update Budget</button></div><div id="budgetSummary" class="metric-strip compact-metrics"></div><div id="budgetList" class="responsive-list"></div></section>
-          <section data-page="daily" class="page"><div class="page-head"><div><h1>Daily Update</h1><p class="muted">Apa yang dikerjakan, next action, dan blocker.</p></div><button id="newDailyBtn" class="btn primary">Update Budget</button></div><div id="dailyList" class="activity-stream"></div></section>
-          <section data-page="notifications" class="page"><div class="page-head"><div><h1>Notifications</h1></div><button class="btn" data-go="more">Kembali</button></div><div id="pushControl"></div><div id="notificationList" class="notification-stream"></div></section>
-          <section data-page="activity" class="page"><div class="page-head"><div><h1>Activity Log</h1></div><button class="btn" data-go="more">Kembali</button></div><div id="activityList" class="activity-stream"></div></section>
-          <section data-page="workload" class="page"><div class="page-head"><div><h1>Workload</h1><p class="muted">Task aktif, overdue, dan blocked per personal.</p></div><button class="btn" data-go="more">Kembali</button></div><div id="workloadSummary" class="metric-strip compact-metrics"></div><div class="filter-bar"><div class="chips" id="workloadFilters"></div><input id="workloadSearch" aria-label="Cari nama atau role" type="search" class="search" placeholder="Cari nama / role..."></div><div id="workloadList" class="workload-grid"></div></section>
-          <section data-page="workloadDetail" class="page"><div class="page-head compact-page-head"><button class="btn" data-go="workload">Kembali ke Workload</button></div><div id="workloadDetail"></div></section>
+          <section data-page="budget" class="page"><div class="page-head bento-card bento-dark"><div><h1>Budget</h1><p class="muted">Approved vs planned vs actual secara real-time.</p></div><button id="newBudgetBtn" class="btn primary">Update Budget</button></div><div id="budgetSummary" class="metric-strip compact-metrics"></div><div id="budgetList" class="responsive-list"></div></section>
+          <section data-page="daily" class="page"><div class="page-head bento-card bento-dark"><div><h1>Daily Update</h1><p class="muted">Apa yang dikerjakan, next action, dan blocker.</p></div><button id="newDailyBtn" class="btn primary">Tambah Daily Update</button></div><div id="dailyList" class="activity-stream"></div></section>
+          <section data-page="notifications" class="page"><div class="page-head bento-card bento-dark"><div><h1>Notifications</h1></div><button class="btn" data-go="more">Kembali</button></div><div id="pushControl"></div><div id="notificationList" class="notification-stream"></div></section>
+          <section data-page="activity" class="page"><div class="page-head bento-card bento-dark"><div><h1>Activity Log</h1></div><button class="btn" data-go="more">Kembali</button></div><div id="activityList" class="activity-stream"></div></section>
+          <section data-page="workload" class="page"><div class="page-head bento-card bento-dark"><div><h1>Workload</h1><p class="muted">Task aktif, overdue, dan blocked per personal.</p></div><button class="btn" data-go="more">Kembali</button></div><div id="workloadSummary" class="metric-strip compact-metrics"></div><div class="filter-bar"><div class="chips" id="workloadFilters"></div><input id="workloadSearch" aria-label="Cari nama atau role" type="search" class="search" placeholder="Cari nama / role..."></div><div id="workloadList" class="workload-grid"></div></section>
+          <section data-page="workloadDetail" class="page"><div class="page-head compact-page-head bento-card bento-dark"><button class="btn" data-go="workload">Kembali ke Workload</button></div><div id="workloadDetail"></div></section>
           <section data-page="schedule" class="page">
-            <div class="page-head">
+            <div class="page-head bento-card bento-dark">
               <div>
                 
                 <h1>Alfa's Schedule</h1>
@@ -299,7 +294,7 @@
               <button class="btn" data-go="more">Kembali</button>
             </div>
 
-            <section class="executive-calendar">
+            <section class="executive-calendar bento-card">
               <div class="calendar-toolbar">
                 <div>
                   
@@ -319,7 +314,7 @@
               <div id="scheduleCalendar" class="calendar-grid" role="grid" aria-label="Executive calendar"></div>
             </section>
 
-            <section class="calendar-day-panel">
+            <section class="calendar-day-panel bento-card">
               <div class="panel-head">
                 <div>
                   
@@ -330,16 +325,16 @@
               <div id="scheduleDayAgenda" class="meeting-agenda"></div>
             </section>
           </section>
-          <section data-page="users" class="page"><div class="page-head"><div><h1>Users</h1></div><button id="newUserBtn" class="btn primary">Tambah User</button></div><div id="userList" class="user-grid"></div></section>
+          <section data-page="users" class="page"><div class="page-head bento-card bento-dark"><div><h1>Users</h1></div><button id="newUserBtn" class="btn primary">Tambah User</button></div><div id="userList" class="user-grid"></div></section>
         </main>
       </div>
 
-      <nav class="bottom-nav app-nav" aria-label="Navigasi mobile">
-        <button data-go="home" class="active"><span>Home</span></button>
-        <button data-go="projects"><span>Projects</span></button>
-        <button data-go="tasks"><span>Tasks</span></button>
-        <button data-go="meetings"><span>Meeting</span></button>
-        <button data-go="more"><span>More</span></button>
+      <nav class="bottom-nav pill-dock app-nav" aria-label="Navigasi mobile">
+        <button data-go="home" class="active"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span>Home</span></button>
+        <button data-go="projects"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9l-.81-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span>Projects</span></button>
+        <button data-go="tasks"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 11 3 3 5-5"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span>Tasks</span></button>
+        <button data-go="meetings"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span>Meeting</span></button>
+        <button data-go="more"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span>More</span></button>
       </nav>
 
     </section>

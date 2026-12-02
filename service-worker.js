@@ -1,7 +1,10 @@
-const CACHE='dotsixtwoo-v342-workspace';
-const ASSETS=['./','./index.html','./css/style.css','./js/config.js','./js/api.js','./js/app.js','./js/operations.js','./js/push-config.js','./js/push.js','./manifest.json','./assets/fonts/inter-latin.woff2','./assets/icons/icon-192.png','./assets/icons/icon-512.png'];
-
-// Existing offline/PWA behavior remains intact. Push is an additive layer.
+const CACHE_NAME = 'dotsixtwoo-v350-warm-bento';
+const ASSETS = [
+  './', './index.html', './css/style.css', './js/config.js', './js/api.js', './js/app.js',
+  './js/operations.js', './js/push-config.js', './js/push.js', './manifest.json',
+  './assets/fonts/plus-jakarta-sans-latin.woff2', './assets/fonts/plus-jakarta-sans-latin-ext.woff2',
+  './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/inbox.svg'
+];
 try{
   importScripts('./js/push-config.js');
   if(self.PUSH_CONFIG&&self.PUSH_CONFIG.ENABLED){
@@ -25,26 +28,49 @@ const SHELL_URLS=new Set(ASSETS.map(path=>new URL(path,self.registration.scope).
 const shellIndex=new URL('./index.html',self.registration.scope).href;
 
 self.addEventListener('install',event=>{
-  event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))));
+  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(ASSETS.map(path=>new Request(path,{cache:'reload'})))));
 });
 self.addEventListener('message',event=>{
   if(event.data?.type==='D2_ACTIVATE_UPDATE')event.waitUntil(self.skipWaiting());
 });
 self.addEventListener('activate',event=>{
   event.waitUntil(Promise.all([
-    caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('dotsixtwoo-')&&key!==CACHE).map(key=>caches.delete(key)))),
+    caches.keys().then(keys=>Promise.all(keys.filter(key=>key.startsWith('dotsixtwoo-')&&key!==CACHE_NAME).map(key=>caches.delete(key)))),
     self.clients.claim()
   ]));
 });
-self.addEventListener('fetch',event=>{
-  const request=event.request;
-  if(request.method!=='GET')return;
-  const url=new URL(request.url);
-  if(url.origin!==self.location.origin)return;
-  // Cache keys are restricted to the public app shell. API and user data bypass cache.
-  const asset=request.mode==='navigate'&&[new URL('./',self.registration.scope).pathname,new URL(shellIndex).pathname].includes(url.pathname)?shellIndex:url.href;
-  if(!SHELL_URLS.has(asset))return;
-  event.respondWith(caches.open(CACHE).then(cache=>cache.match(asset)).then(hit=>hit||fetch(request)));
+async function networkFirst(request, asset, canCache) {
+  let response;
+  try {
+    response = await fetch(request, {cache: 'no-store'});
+    if (response.ok && !response.redirected && canCache) {
+      try {
+        const cache = await caches.open(CACHE_NAME);
+        await cache.put(asset, response.clone());
+      } catch {
+        // The network response is still usable when Cache Storage is unavailable.
+      }
+    }
+    if (response.status < 500) return response;
+  } catch {
+    // Fall back to the previously installed public app shell when offline.
+  }
+  return await caches.match(asset, {cacheName: CACHE_NAME}) || response || Response.error();
+}
+
+self.addEventListener('fetch', event => {
+  const {request} = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin) return;
+
+  // Public assets have exact cache keys. Navigation parameters are for client routing.
+  const isShellNavigation = request.mode === 'navigate' &&
+    (url.pathname === new URL(self.registration.scope).pathname || url.pathname === new URL(shellIndex).pathname);
+  const asset = isShellNavigation ? shellIndex : url.href;
+  if (!SHELL_URLS.has(asset)) return;
+  event.respondWith(networkFirst(request, asset, !url.search));
 });
 
 self.addEventListener('notificationclick',e=>{

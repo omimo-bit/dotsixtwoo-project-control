@@ -3,8 +3,8 @@
   "short_name": "DOTSIXTWOO",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#F3F2ED",
-  "theme_color": "#F3F2ED",
+  "background_color": "#F4F1E8",
+  "theme_color": "#F6D052",
   "description": "Internal project monitoring and control center for DOTSIXTWOO.",
   "icons": [
     {
@@ -20,5 +20,7 @@
       "purpose": "any maskable"
     }
   ],
-  "id": "./"
+  "id": "./",
+  "scope": "./",
+  "orientation": "any"
 }
