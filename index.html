@@ -77,34 +77,41 @@
               <span id="todayLabel" class="eyebrow">TODAY</span>
               <strong id="currentPageTitle">Overview</strong>
             </div>
-            <div class="top-actions">
-              <div class="sidebar-user-copy"><strong id="sidebarUserName">User</strong><span id="sidebarUserRole">Role</span></div>
-              <button id="refreshBtn" class="btn ghost compact-btn" type="button">Refresh</button>
-              <button id="notifBtn" class="btn ghost compact-btn" type="button"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>Notifikasi</span><span id="notifCount" class="count">0</span></button>
-              <button id="logoutBtn" class="btn ghost compact-btn" type="button">Keluar</button>
-            </div>
-          </div>
+
           <nav class="sidebar-nav floating-nav app-nav" aria-label="Navigasi utama">
             <button data-go="home" class="active"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg><span class="nav-label">Overview</span></button>
             <button data-go="projects"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9l-.81-1.2A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg><span class="nav-label">Projects</span></button>
             <button data-go="tasks"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 11 3 3 5-5"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg><span class="nav-label">Tasks</span></button>
             <button data-go="meetings"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="nav-label">Meetings</span></button>
-            <button data-go="schedule"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="nav-label">Schedule</span></button>
-            <button data-go="budget"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><span class="nav-label">Budget</span></button>
-            <button data-go="workload" id="sidebarWorkload"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-3m5 3V8m5 8v-6"/></svg><span class="nav-label">Workload</span></button>
-            <button data-go="notifications"><span class="nav-label">Notifications</span></button>
-            <button data-go="activity"><span class="nav-label">Activity</span></button>
-            <button data-go="directory" class="ops-nav-entry"><span class="nav-label">Directory</span></button>
-            <button data-go="attendance" class="ops-nav-entry"><span class="nav-label">Attendance</span></button>
             <button data-go="more"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg><span class="nav-label">More</span></button>
+            <details class="nav-modules">
+              <summary>Modules <svg class="ui-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></summary>
+              <div class="nav-module-list">
+                <button data-go="schedule"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg><span class="nav-label">Schedule</span></button>
+                <button data-go="budget"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg><span class="nav-label">Budget</span></button>
+                <button data-go="workload" id="sidebarWorkload"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-3m5 3V8m5 8v-6"/></svg><span class="nav-label">Workload</span></button>
+                <button data-go="notifications"><span class="nav-label">Notifications</span></button>
+                <button data-go="activity"><span class="nav-label">Activity</span></button>
+                <button data-go="directory" class="ops-nav-entry"><span class="nav-label">Directory</span></button>
+                <button data-go="attendance" class="ops-nav-entry"><span class="nav-label">Attendance</span></button>
+              </div>
+            </details>
           </nav>
+            <div class="top-actions">
+              <div class="sidebar-user-copy"><strong id="sidebarUserName">User</strong><span id="sidebarUserRole">Role</span></div>
+              <button id="refreshBtn" class="btn ghost compact-btn" type="button">Refresh</button>
+              <button id="notifBtn" class="btn ghost compact-btn" type="button"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10.268 21a2 2 0 0 0 3.464 0M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg><span>Notifikasi</span><span id="notifCount" class="count">0</span></button>
+              <button id="logoutBtn" class="btn ghost compact-btn" type="button">Keluar</button>
+              <button id="profileAvatar" class="profile-avatar" type="button" aria-label="Kelola foto profil" aria-haspopup="dialog"><span id="headerProfileInitials" aria-hidden="true">D2</span><img id="headerProfilePhoto" class="hidden" alt=""></button>
+            </div>
+          </div>
         </header>
 
         <main id="workspaceContent" class="content" tabindex="-1">
           <div id="workspaceStatus" class="app-status hidden" role="status"><span id="workspaceStatusText"></span><button id="retryWorkspace" type="button" class="btn small hidden">Coba Lagi</button></div>
           <section data-page="home" class="page active">
             <div class="overview-lead">
-              <div class="home-intro bento-card">
+              <div class="home-intro">
                 <div>
                   <span class="eyebrow" id="homeRoleLabel">WORKSPACE</span>
                   <h1 id="welcomeText">Halo</h1>
@@ -128,32 +135,50 @@
               <div id="metrics" class="metric-strip"></div>
             </div>
 
-            <div class="dashboard-grid">
-              <section class="dashboard-panel bento-card bento-dark attention-panel" id="homeAttentionPanel">
-                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.73 18 13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4m0 4h.01"/></svg></span><h2>Action Required</h2></div><span id="attentionCount" class="counter-badge">0</span></div>
-                <div id="homeAttention" class="attention-list"></div>
+            <div class="dashboard-grid overview-grid">
+              <section class="bento-card overview-profile" aria-label="Profil saya">
+                <div class="profile-art">
+                  <span id="cardProfileInitials" class="profile-initials" aria-hidden="true">D2</span>
+                  <img id="cardProfilePhoto" class="hidden" alt="">
+                </div>
+                <button id="editProfilePhoto" type="button" class="profile-edit" aria-label="Kelola foto di kartu profil" aria-haspopup="dialog"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 4h-4L8 7H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3Z"/><circle cx="12" cy="13" r="3"/></svg></button>
+                <div class="profile-caption">
+                  <p id="overviewProfileName">Akun saya</p>
+                  <span id="overviewProfileRole"></span>
+                </div>
               </section>
-
               <section class="dashboard-panel bento-card projects-panel" id="homeProjectsPanel">
                 <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h2>Project Pulse</h2></div><button class="text-action" data-go="projects">View projects</button></div>
-                <div id="homeProjects" class="compact-list"></div>
+                <div id="homeProjects" class="compact-list overview-project-chart"></div>
               </section>
-
-              <section class="dashboard-panel bento-card schedule-panel">
-                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h2>Schedule</h2></div><button class="text-action" data-go="meetings">All meetings</button></div>
-                <div id="todayMeetings" class="timeline-list"></div>
+              <section class="dashboard-panel bento-card overview-ring" aria-labelledby="taskProgressHeading">
+                <div class="panel-head"><h2 id="taskProgressHeading">Task Progress</h2><button class="text-action overview-icon-link" type="button" data-go="tasks" aria-label="Buka Tasks untuk melihat progress"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div>
+                <div class="task-ring" id="overviewTaskRing">
+                  <div><strong id="overviewTaskPercent">—</strong><span class="item-meta">Selesai</span></div>
+                </div>
+                <p id="overviewTaskRatio" class="item-meta task-ring-caption"></p>
               </section>
-
+              <section class="dashboard-panel bento-card overview-priority" aria-labelledby="priorityHeading">
+                <div class="panel-head"><h2 id="priorityHeading">Prioritas</h2><button class="text-action overview-icon-link" type="button" data-go="tasks" aria-label="Buka daftar Tasks"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></button></div>
+                <div id="overviewPriorityStats" class="priority-segments"></div>
+              </section>
               <section class="dashboard-panel bento-card tasks-panel">
                 <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m9 11 3 3 5-5"/><rect width="18" height="18" x="3" y="3" rx="2"/></svg></span><h2 id="homeTaskHeading">My Tasks</h2></div><button class="text-action" data-go="tasks">View tasks</button></div>
                 <div id="homeTasks" class="compact-list"></div>
               </section>
-
+              <section class="dashboard-panel bento-card schedule-panel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg></span><h2>Schedule</h2></div><button class="text-action" data-go="meetings">All meetings</button></div>
+                <div class="overview-week" id="overviewWeek" aria-label="Pekan ini"></div>
+                <div id="todayMeetings" class="timeline-list"></div>
+              </section>
+              <section class="dashboard-panel bento-card bento-dark attention-panel" id="homeAttentionPanel">
+                <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21.73 18 13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4m0 4h.01"/></svg></span><h2>Action Required</h2></div><span id="attentionCount" class="counter-badge">0</span></div>
+                <div id="homeAttention" class="attention-list"></div>
+              </section>
               <section class="dashboard-panel bento-card budget-panel" id="homeBudgetPanel">
                 <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg></span><h2>Budget Snapshot</h2></div><button class="text-action" data-go="budget">View budget</button></div>
                 <div id="homeBudget" class="budget-snapshot"></div>
               </section>
-
               <section class="dashboard-panel bento-card workload-panel" id="homeWorkloadPanel">
                 <div class="panel-head"><div class="panel-heading"><span class="panel-icon"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3v18h18M8 16v-3m5 3V8m5 8v-6"/></svg></span><h2>Workload</h2></div><button class="text-action" data-go="workload">View workload</button></div>
                 <div id="homeWorkload" class="workload-compact"></div>
@@ -349,10 +374,23 @@
       <menu><button class="btn" value="cancel" autofocus>Batal</button><button id="confirmAction" class="btn primary" value="confirm">Lanjutkan</button></menu>
     </form>
   </dialog>
+  <dialog id="profilePhotoDialog" aria-labelledby="profilePhotoTitle">
+    <form method="dialog" class="modal-card">
+      <div class="modal-head"><h3 id="profilePhotoTitle">Foto Profil</h3><button class="btn ghost" value="cancel">Tutup</button></div>
+      <p class="muted">Foto disimpan di browser ini untuk akun kamu.</p>
+      <div class="profile-photo-controls">
+        <label>Pilih foto<input id="profilePhotoInput" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="profilePhotoHelp"></label>
+        <p class="item-meta" id="profilePhotoHelp">JPG, PNG, atau WebP hingga 10 MB.</p>
+        <p id="profilePhotoStatus" role="status" class="msg"></p>
+      </div>
+      <menu><button id="removeProfilePhoto" class="btn danger-outline hidden" type="button">Hapus Foto</button></menu>
+    </form>
+  </dialog>
   <script src="js/config.js"></script>
   <script src="js/api.js"></script>
   <script src="js/operations.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/overview.js"></script>
   <script src="js/push-config.js"></script>
   <script src="js/push.js"></script>
 </body>

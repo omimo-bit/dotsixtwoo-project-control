@@ -1,7 +1,7 @@
-const CACHE_NAME = 'dotsixtwoo-v350-warm-bento';
+const CACHE_NAME = 'dotsixtwoo-v351-overview';
 const ASSETS = [
   './', './index.html', './css/style.css', './js/config.js', './js/api.js', './js/app.js',
-  './js/operations.js', './js/push-config.js', './js/push.js', './manifest.json',
+  './js/operations.js', './js/overview.js', './js/push-config.js', './js/push.js', './manifest.json',
   './assets/fonts/plus-jakarta-sans-latin.woff2', './assets/fonts/plus-jakarta-sans-latin-ext.woff2',
   './assets/icons/icon-192.png', './assets/icons/icon-512.png', './assets/icons/inbox.svg'
 ];
